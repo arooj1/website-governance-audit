@@ -1,6 +1,6 @@
 # Clause library: European Union and United Kingdom
 
-Last verified: 2026-11-17. Official texts:
+Last verified: 2026-11-17; UK-PECR-01 (PECR reg. 6 and Sch. A1) re-verified 2026-12-02. Official texts:
 GDPR https://eur-lex.europa.eu/eli/reg/2016/679/oj ·
 ePrivacy Directive https://eur-lex.europa.eu/eli/dir/2002/58/oj ·
 EU AI Act https://eur-lex.europa.eu/eli/reg/2024/1689/oj ·
@@ -54,9 +54,9 @@ Apply only per `jurisdictions.md`. For a non-EU owner, start every GDPR entry by
 - **Fix:** Load nothing non-essential until consent. If the only storage is strictly necessary (session, load balancing, security, consent record), no banner is needed; say so in the privacy notice.
 
 ### UK-PECR-01 · UK cookie rule with the 2026 exemptions
-- **Clause:** PECR reg. 6 as amended by the Data (Use and Access) Act 2025 (s. 112 and Sch. A1, in force 5 February 2026): consent for storage/access unless strictly necessary or within the new exemptions (statistical analytics to improve the service, with a simple free opt-out; appearance/functionality adaptation; security; software updates).
-- **Test:** UK visitors and non-essential cookies. Check whether any analytics in use fits the statistical exemption (first-party purpose, no sharing for advertising, opt-out offered).
-- **Fix:** Either fit the exemption precisely (clear information plus opt-out) or ask for consent. Note that an exemption valid in the UK does not cover EU visitors.
+- **Clause:** PECR reg. 6, substituted by the Data (Use and Access) Act 2025 (s. 112, with Sch. 12 inserting Sch. A1), in force 5 February 2026 (S.I. 2026/82): no storage or access on a user's device unless Sch. A1 allows it. Sch. A1 allows it with consent after clear and comprehensive information (para. 2), or without consent for: transmitting a communication (para. 3); what is strictly necessary for a service the user asked for, for example security of the device, preventing fraud or technical faults, automatic sign-in, or remembering the user's choices (para. 4); statistics collected only to improve the service or website, not shared except with someone helping make those improvements, with clear information and a simple, free way to object (para. 5); adapting or enhancing the website's appearance or functionality, with clear information and a simple, free way to object (para. 6); emergency assistance (para. 7).
+- **Test:** UK visitors and non-essential cookies. Check whether any analytics in use fits para. 5 exactly (sole purpose is improving the service or website, no sharing beyond helpers with those improvements, information given, free opt-out offered and honoured), and whether preference storage fits para. 6 (information plus opt-out).
+- **Fix:** Either fit the exemption precisely (clear information plus a simple, free opt-out) or ask for consent. Advertising and cross-site tracking are not in Sch. A1 and still need consent. Note that an exemption valid in the UK does not cover EU visitors.
 
 ---
 
