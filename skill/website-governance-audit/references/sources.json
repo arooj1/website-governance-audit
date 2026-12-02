@@ -135,10 +135,11 @@
         "EU-EPR-01"
       ],
       "url": "https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX:32002L0058",
-      "method": "regex",
-      "pattern": "(?:[Cc]urrent consolidated version|consolidated version)[^0-9]{0,40}(\\d{2}/\\d{2}/\\d{4})",
-      "verified_signal": "19/12/2009",
-      "last_verified": "2026-11-17"
+      "method": "manual",
+      "verified_signal": null,
+      "last_verified": "2026-11-17",
+      "why_manual": "The EUR-Lex ALL page now draws its consolidated-version list with JavaScript; a plain fetch gets only metadata and navigation (from the 2026-12-01 run).",
+      "note": "Switched from regex to manual on 2026-12-02. Last consolidated version read by the watcher: 19/12/2009 (2026-11-24 run). Not re-read since; the next manual re-read is due 90 days after last_verified."
     },
     {
       "id": "eu-ai-act",
