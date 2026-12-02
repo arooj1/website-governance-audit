@@ -102,6 +102,23 @@ test("site text is escaped, not rendered as HTML", () => {
   assert.ok(!out.includes("<script>alert(1)</script>") && out.includes("&lt;script&gt;"));
 });
 
+// Law watch: the Cellar signal for EUR-Lex sources (parsing only; no network in tests).
+const { consolidationQuery, consolidations, latestConsolidation } = await import(path.join(repo, "scripts/lib/cellar.mjs"));
+const cellarJson = JSON.parse(fs.readFileSync(path.join(root, "fixtures/cellar/32024R1689.json"), "utf8"));
+test("Cellar signal is the newest consolidation date", () => {
+  assert.equal(latestConsolidation(cellarJson), "2026-07-27");
+  assert.deepEqual(consolidations(cellarJson).map((c) => c.celex), ["02024R1689-20240712", "02024R1689-20260727"]);
+});
+test("Cellar query is anchored on the act and rejects anything but a CELEX number", () => {
+  assert.match(consolidationQuery("32016R0679"), /"32016R0679"\^\^xsd:string/);
+  assert.match(consolidationQuery("32016R0679"), /act_consolidated_based_on_resource_legal/);
+  assert.throws(() => consolidationQuery('32016R0679" } DROP'));
+});
+test("Cellar signal fails loudly on an empty or malformed answer", () => {
+  assert.throws(() => latestConsolidation({ results: { bindings: [] } }), /no consolidated versions/);
+  assert.throws(() => latestConsolidation({}), /no results/);
+});
+
 open.close(); blocked.close();
 console.log(failures ? `\n${failures} test(s) failed` : "\nAll tests passed");
 process.exit(failures ? 1 : 0);

@@ -32,5 +32,7 @@ jobs:
           node --check skill/website-governance-audit/scripts/scan.mjs
           node --check skill/website-governance-audit/scripts/render-report.mjs
           node --check test/run.mjs
+          node --check scripts/law-watch.mjs
+          node --check scripts/lib/cellar.mjs
       - name: Tests
         run: npm test

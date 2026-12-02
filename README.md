@@ -78,7 +78,7 @@ Each library file carries a "Last verified" date. Laws move, so the library is w
 
 A clause library is only as good as its last check. Three layers keep it honest:
 
-1. **A source register.** [`sources.json`](skill/website-governance-audit/references/sources.json) ties every clause entry to its official source (Justice Laws, EUR-Lex, eCFR, legislation.gov.uk, W3C, LEGISinfo) and records the change signal at the last human review: "last amended on", the latest amendment date, the current consolidated version, a bill's stage.
+1. **A source register.** [`sources.json`](skill/website-governance-audit/references/sources.json) ties every clause entry to its official source (Justice Laws, EUR-Lex, eCFR, legislation.gov.uk, W3C, LEGISinfo) and records the change signal at the last human review: "last amended on", the latest amendment date, the current consolidated version (for EU acts, read from the Publications Office's open Cellar data service, since the EUR-Lex page draws it with JavaScript), a bill's stage.
 2. **A weekly watch.** Every Monday, the [Law watch](.github/workflows/law-watch.yml) action reads each source's signal and opens a `law-watch` issue when one has moved, when a review is older than 180 days, when a watched date arrives (like the EU AI Act's next deadline), or when it can no longer read a source. A blind watcher raises its hand; it doesn't stay quiet.
 3. **A person approves every change.** Once a month, a Claude task turns open `law-watch` issues into draft pull requests that update the affected entries, citing the official text. Nothing merges without a human review.
 

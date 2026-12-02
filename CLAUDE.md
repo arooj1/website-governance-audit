@@ -14,7 +14,9 @@ out of it, including this file.
   (Playwright + axe-core scanner), `scripts/render-report.mjs` (report data to one HTML
   page), `references/` (clause libraries by region, `jurisdictions.md`, `report-schema.md`,
   `sources.json`), `assets/fonts/`.
-- `scripts/law-watch.mjs` and `.github/workflows/law-watch.yml`: weekly law watch.
+- `scripts/law-watch.mjs` and `.github/workflows/law-watch.yml`: weekly law watch. `scripts/lib/cellar.mjs`:
+  the signal for EU acts (newest consolidated version, from the Publications Office's Cellar SPARQL
+  service, method `cellar`), tested in `test/run.mjs` against `test/fixtures/cellar/`.
 - `.github/workflows/ci.yml` (checks), `scan.yml` (manual "Governance scan" run).
 - `test/run.mjs` and `test/fixtures/`: scans two local fixture sites and renders the example
   report. No network access to real sites.

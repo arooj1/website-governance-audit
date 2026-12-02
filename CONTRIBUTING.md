@@ -37,7 +37,7 @@ They scan two local fixture sites in `test/fixtures/` (one open, one whose robot
 
 ## Law-watch issues
 
-The weekly Law watch action opens issues labelled `law-watch` when an official source changes. To close one: re-read the source, update the affected entries if needed, then set that source's `verified_signal` and `last_verified` in `references/sources.json` in the same pull request. Never update a signal without reading what changed. A pattern that stops matching shows up as a "can't read the change signal" issue; fix it with `node scripts/law-watch.mjs --probe <source-id>`.
+The weekly Law watch action opens issues labelled `law-watch` when an official source changes. To close one: re-read the source, update the affected entries if needed, then set that source's `verified_signal` and `last_verified` in `references/sources.json` in the same pull request. Never update a signal without reading what changed. A pattern that stops matching shows up as a "can't read the change signal" issue; fix it with `node scripts/law-watch.mjs --probe <source-id>` (for a `cellar` source, the probe lists every consolidated version the Cellar service knows, with its date).
 
 ## Reporting problems
 
