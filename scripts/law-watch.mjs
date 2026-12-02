@@ -92,9 +92,9 @@ if (PROBE && PROBE.startsWith("cellar-explore:")) {
   const celex = PROBE.split(":")[1];
   const base = "PREFIX cdm: <http://publications.europa.eu/ontology/cdm#>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\n";
   const qs = {
-    incoming: `SELECT DISTINCT ?p WHERE { ?w cdm:resource_legal_id_celex "${celex}"^^xsd:string . ?x ?p ?w . FILTER(CONTAINS(STR(?p),"consolid")) } LIMIT 20`,
-    outgoing: `SELECT DISTINCT ?p WHERE { ?w cdm:resource_legal_id_celex "${celex}"^^xsd:string . ?w ?p ?x . FILTER(CONTAINS(STR(?p),"consolid")) } LIMIT 20`,
-    prefix: `SELECT DISTINCT ?c WHERE { ?w cdm:resource_legal_id_celex ?c . FILTER(STRSTARTS(STR(?c), "0${celex.slice(1)}-")) } LIMIT 50`,
+    based_on: `SELECT DISTINCT ?c ?d WHERE { ?w cdm:resource_legal_id_celex "${celex}"^^xsd:string . ?x cdm:act_consolidated_based_on_resource_legal ?w . ?x cdm:resource_legal_id_celex ?c . OPTIONAL { ?x cdm:act_consolidated_date ?d } } ORDER BY DESC(?c) LIMIT 50`,
+    consolidates: `SELECT DISTINCT ?c WHERE { ?w cdm:resource_legal_id_celex "${celex}"^^xsd:string . ?x cdm:act_consolidated_consolidates_resource_legal ?w . ?x cdm:resource_legal_id_celex ?c } ORDER BY DESC(?c) LIMIT 50`,
+    date_preds: `SELECT DISTINCT ?p WHERE { ?w cdm:resource_legal_id_celex "${celex}"^^xsd:string . ?x cdm:act_consolidated_based_on_resource_legal ?w . ?x ?p ?o . FILTER(CONTAINS(STR(?p),"date")) } LIMIT 30`,
   };
   for (const [name, q] of Object.entries(qs)) {
     const t0 = Date.now();
