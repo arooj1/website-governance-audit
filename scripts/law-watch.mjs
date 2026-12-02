@@ -87,6 +87,34 @@ async function signalFor(src) {
   }
 }
 
+// --probe cellar-explore:<CELEX>: temporary exploration of the Cellar SPARQL endpoint.
+if (PROBE && PROBE.startsWith("cellar-explore:")) {
+  const celex = PROBE.split(":")[1];
+  const base = "PREFIX cdm: <http://publications.europa.eu/ontology/cdm#>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\n";
+  const qs = {
+    incoming: `SELECT DISTINCT ?p WHERE { ?w cdm:resource_legal_id_celex "${celex}"^^xsd:string . ?x ?p ?w . FILTER(CONTAINS(STR(?p),"consolid")) } LIMIT 20`,
+    outgoing: `SELECT DISTINCT ?p WHERE { ?w cdm:resource_legal_id_celex "${celex}"^^xsd:string . ?w ?p ?x . FILTER(CONTAINS(STR(?p),"consolid")) } LIMIT 20`,
+    prefix: `SELECT DISTINCT ?c WHERE { ?w cdm:resource_legal_id_celex ?c . FILTER(STRSTARTS(STR(?c), "0${celex.slice(1)}-")) } LIMIT 50`,
+  };
+  for (const [name, q] of Object.entries(qs)) {
+    const t0 = Date.now();
+    try {
+      const r = await fetch("https://publications.europa.eu/webapi/rdf/sparql", {
+        method: "POST",
+        headers: { "user-agent": UA, accept: "application/sparql-results+json", "content-type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({ query: base + q }),
+        signal: AbortSignal.timeout(60000),
+      });
+      const text = await r.text();
+      console.log(`== ${name}: HTTP ${r.status} in ${Date.now() - t0} ms`);
+      console.log(text.slice(0, 3000));
+    } catch (e) {
+      console.log(`== ${name}: error after ${Date.now() - t0} ms: ${e.message}`);
+    }
+  }
+  process.exit(0);
+}
+
 // --probe <id>: print the text around date-like words, to write or fix a source's pattern.
 if (PROBE) {
   const src = [...reg.sources, ...(reg.pending || [])].find((x) => x.id === PROBE);
