@@ -1,5 +1,5 @@
 {
-  "about": "Register of the official sources behind every clause-library entry. The weekly law-watch job (scripts/law-watch.mjs) reads each source's own change signal and opens a GitHub issue when it differs from verified_signal, or when last_verified is older than review_after_days. A person updates verified_signal and last_verified only after re-reading the source and the entries it backs. Sources with method \"manual\" have no machine-readable change signal (the page is drawn by JavaScript or blocks automated readers, and the watcher does not work around that); they are flagged for a person to re-read every manual_review_days.",
+  "about": "Register of the official sources behind every clause-library entry. The weekly law-watch job (scripts/law-watch.mjs) reads each source's own change signal and opens a GitHub issue when it differs from verified_signal, or when last_verified is older than review_after_days. A person updates verified_signal and last_verified only after re-reading the source and the entries it backs. Sources with method \"cellar\" read the newest consolidated version of an EU act from the Publications Office's Cellar SPARQL service (scripts/lib/cellar.mjs). Sources with method \"manual\" have no machine-readable change signal (the page is drawn by JavaScript or blocks automated readers, and the watcher does not work around that); they are flagged for a person to re-read every manual_review_days.",
   "review_after_days": 180,
   "sources": [
     {
@@ -121,11 +121,11 @@
         "EU-GDPR-06"
       ],
       "url": "https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX:32016R0679",
-      "method": "manual",
-      "verified_signal": null,
+      "method": "cellar",
+      "celex": "32016R0679",
+      "verified_signal": "2016-05-04",
       "last_verified": "2026-11-17",
-      "why_manual": "The EUR-Lex ALL page now draws its consolidated-version list with JavaScript; a plain fetch gets only metadata and navigation (from the 2026-12-01 run).",
-      "note": "Switched from regex to manual on 2026-12-02. Last consolidated version read by the watcher: 04/05/2016 (2026-11-24 run). Not re-read since; the next manual re-read is due 90 days after last_verified."
+      "note": "Signal from the Publications Office's Cellar SPARQL service since 2026-12-02 (the EUR-Lex page now draws its consolidated-version list with JavaScript). Newest consolidation on 2026-12-02: 2016-05-04, the same version a person verified on 2026-11-17 (then read from EUR-Lex as 04/05/2016), so last_verified is unchanged."
     },
     {
       "id": "eprivacy",
@@ -135,11 +135,11 @@
         "EU-EPR-01"
       ],
       "url": "https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX:32002L0058",
-      "method": "manual",
-      "verified_signal": null,
+      "method": "cellar",
+      "celex": "32002L0058",
+      "verified_signal": "2009-12-19",
       "last_verified": "2026-11-17",
-      "why_manual": "The EUR-Lex ALL page now draws its consolidated-version list with JavaScript; a plain fetch gets only metadata and navigation (from the 2026-12-01 run).",
-      "note": "Switched from regex to manual on 2026-12-02. Last consolidated version read by the watcher: 19/12/2009 (2026-11-24 run). Not re-read since; the next manual re-read is due 90 days after last_verified."
+      "note": "Signal from the Publications Office's Cellar SPARQL service since 2026-12-02 (the EUR-Lex page now draws its consolidated-version list with JavaScript). Newest consolidation on 2026-12-02: 2009-12-19, the same version a person verified on 2026-11-17 (then read from EUR-Lex as 19/12/2009), so last_verified is unchanged."
     },
     {
       "id": "eu-ai-act",
@@ -153,11 +153,11 @@
         "AI-02"
       ],
       "url": "https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX:32024R1689",
-      "method": "manual",
-      "verified_signal": null,
+      "method": "cellar",
+      "celex": "32024R1689",
+      "verified_signal": "2026-07-27",
       "last_verified": "2026-11-17",
-      "why_manual": "The EUR-Lex ALL page now draws its consolidated-version list with JavaScript; a plain fetch gets only metadata and navigation (from the 2026-12-01 run).",
-      "note": "Switched from regex to manual on 2026-12-02. Last consolidated version read by the watcher: 27/07/2026 (2026-11-24 run). Not re-read since; the next manual re-read is due 90 days after last_verified."
+      "note": "Signal from the Publications Office's Cellar SPARQL service since 2026-12-02 (the EUR-Lex page now draws its consolidated-version list with JavaScript). Newest consolidation on 2026-12-02: 2026-07-27, the same version a person verified on 2026-11-17 (then read from EUR-Lex as 27/07/2026), so last_verified is unchanged."
     },
     {
       "id": "eaa",
@@ -167,11 +167,11 @@
         "EU-EAA-01"
       ],
       "url": "https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX:32019L0882",
-      "method": "manual",
-      "verified_signal": null,
+      "method": "cellar",
+      "celex": "32019L0882",
+      "verified_signal": "2019-06-07",
       "last_verified": "2026-11-17",
-      "why_manual": "The EUR-Lex ALL page now draws its consolidated-version list with JavaScript; a plain fetch gets only metadata and navigation (from the 2026-12-01 run).",
-      "note": "Switched from regex to manual on 2026-12-02. Last consolidated version read by the watcher: 07/06/2019 (2026-11-24 run). Not re-read since; the next manual re-read is due 90 days after last_verified."
+      "note": "Signal from the Publications Office's Cellar SPARQL service since 2026-12-02 (the EUR-Lex page now draws its consolidated-version list with JavaScript). Newest consolidation on 2026-12-02: 2019-06-07, the same version a person verified on 2026-11-17 (then read from EUR-Lex as 07/06/2019), so last_verified is unchanged."
     },
     {
       "id": "uk-pecr-reg6",

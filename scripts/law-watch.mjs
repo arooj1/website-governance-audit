@@ -4,7 +4,7 @@
 //
 // A source needs review when:
 //   - its change signal (e.g. "Last amended on ...", the latest eCFR amendment date, the
-//     current consolidated version, a bill's stage) differs from verified_signal;
+//     current consolidated version from the EU's Cellar service, a bill's stage) differs from verified_signal;
 //   - its last_verified date is older than review_after_days;
 //   - a watch date has arrived and is not marked done;
 //   - the signal can no longer be read (the page layout changed, so the watcher is blind).
@@ -21,6 +21,7 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
+import { CELLAR_SPARQL, consolidationQuery, consolidations, latestConsolidation } from "./lib/cellar.mjs";
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const REG = path.join(root, "skill/website-governance-audit/references/sources.json");
@@ -54,8 +55,21 @@ async function get(url) {
   }
 }
 
+// POST a SPARQL query to the Publications Office's Cellar endpoint (see lib/cellar.mjs).
+async function cellar(celex) {
+  const r = await fetch(CELLAR_SPARQL, {
+    method: "POST",
+    headers: { "user-agent": UA, accept: "application/sparql-results+json", "content-type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({ query: consolidationQuery(celex) }),
+    signal: AbortSignal.timeout(45000),
+  });
+  if (!r.ok) throw new Error(`Cellar HTTP ${r.status}`);
+  return r.json();
+}
+
 async function signalFor(src) {
   if (src.method === "manual") return "manual";
+  if (src.method === "cellar") return latestConsolidation(await cellar(src.celex));
   const body = await get(src.url);
   switch (src.method) {
     case "regex": {
@@ -87,37 +101,15 @@ async function signalFor(src) {
   }
 }
 
-// --probe cellar-explore:<CELEX>: temporary exploration of the Cellar SPARQL endpoint.
-if (PROBE && PROBE.startsWith("cellar-explore:")) {
-  const celex = PROBE.split(":")[1];
-  const base = "PREFIX cdm: <http://publications.europa.eu/ontology/cdm#>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\n";
-  const qs = {
-    based_on: `SELECT DISTINCT ?c ?d WHERE { ?w cdm:resource_legal_id_celex "${celex}"^^xsd:string . ?x cdm:act_consolidated_based_on_resource_legal ?w . ?x cdm:resource_legal_id_celex ?c . OPTIONAL { ?x cdm:act_consolidated_date ?d } } ORDER BY DESC(?c) LIMIT 50`,
-    consolidates: `SELECT DISTINCT ?c WHERE { ?w cdm:resource_legal_id_celex "${celex}"^^xsd:string . ?x cdm:act_consolidated_consolidates_resource_legal ?w . ?x cdm:resource_legal_id_celex ?c } ORDER BY DESC(?c) LIMIT 50`,
-    date_preds: `SELECT DISTINCT ?p WHERE { ?w cdm:resource_legal_id_celex "${celex}"^^xsd:string . ?x cdm:act_consolidated_based_on_resource_legal ?w . ?x ?p ?o . FILTER(CONTAINS(STR(?p),"date")) } LIMIT 30`,
-  };
-  for (const [name, q] of Object.entries(qs)) {
-    const t0 = Date.now();
-    try {
-      const r = await fetch("https://publications.europa.eu/webapi/rdf/sparql", {
-        method: "POST",
-        headers: { "user-agent": UA, accept: "application/sparql-results+json", "content-type": "application/x-www-form-urlencoded" },
-        body: new URLSearchParams({ query: base + q }),
-        signal: AbortSignal.timeout(60000),
-      });
-      const text = await r.text();
-      console.log(`== ${name}: HTTP ${r.status} in ${Date.now() - t0} ms`);
-      console.log(text.slice(0, 3000));
-    } catch (e) {
-      console.log(`== ${name}: error after ${Date.now() - t0} ms: ${e.message}`);
-    }
-  }
-  process.exit(0);
-}
-
 // --probe <id>: print the text around date-like words, to write or fix a source's pattern.
 if (PROBE) {
   const src = [...reg.sources, ...(reg.pending || [])].find((x) => x.id === PROBE);
+  if (src?.method === "cellar") {
+    const list = consolidations(await cellar(src.celex));
+    console.log(`${list.length} consolidated versions of ${src.celex} (${src.id}):`);
+    for (const c of list) console.log(`  ${c.date}  ${c.celex}`);
+    process.exit(0);
+  }
   const text = htmlToText(await get(src.url));
   const hits = text.match(/.{0,80}(amended|current to|consolidat|currency|updated to|in force).{0,80}/gi) || [];
   console.log(`${hits.length} hits for ${src.id}:`);
