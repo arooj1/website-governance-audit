@@ -30,9 +30,9 @@
       "url": "https://laws-lois.justice.gc.ca/eng/acts/E-1.6/",
       "method": "regex",
       "pattern": "[Ll]ast amended on (\\d{4}-\\d{2}-\\d{2})",
-      "verified_signal": "not yet reviewed: amendment of 2026-01-01",
-      "last_verified": "2026-11-17",
-      "note": "Seeded unreviewed on purpose: the 2026-01-01 amendment was not checked against CA-CASL-01 to 03, so the watcher opens an issue for it."
+      "verified_signal": "2026-01-01",
+      "last_verified": "2026-12-02",
+      "note": "The 2026-01-01 version reflects ss. 47 to 51, 55 and 68 being repealed before ever coming into force (31.12.2025, Statutes Repeal Act, S.C. 2008, c. 20, s. 3; Table of Public Statutes). Those were the never-in-force private right of action and an amendment to s. 6; no entry cites them. ss. 6, 10 and 11 read the same in the 2025-06-20 and 2026-01-01 versions, so CA-CASL-01 to 03 were not edited. The previous version (2025-06-20) reflects S.C. 2024, c. 15, s. 270 (s. 20(3)(d), penalty factors), also not cited. Checked 2026-12-02."
     },
     {
       "id": "competition-act",

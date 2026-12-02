@@ -1,6 +1,6 @@
 # Clause library: Canada
 
-Last verified: 2026-11-17. Official texts:
+Last verified: 2026-11-17; CASL (CA-CASL-01 to 03) re-verified 2026-12-02. Official texts:
 PIPEDA https://laws-lois.justice.gc.ca/eng/acts/P-8.6/ ·
 Quebec Law 25 (CQLR c P-39.1) https://www.legisquebec.gouv.qc.ca/en/document/cs/P-39.1 ·
 CASL https://laws-lois.justice.gc.ca/eng/acts/E-1.6/ ·
