@@ -1,6 +1,6 @@
 # Which laws apply: origin and audience
 
-Last verified: 2026-11-17. Re-verify entries marked **watch**.
+Last verified: 2026-11-17; PECR row re-verified 2026-12-02. Re-verify entries marked **watch**.
 
 Two directions bring a law into play:
 
@@ -37,7 +37,7 @@ Record each framework as Applies / Likely applies / Not triggered / Best practic
 | Framework | Trigger | Notes |
 |---|---|---|
 | **UK GDPR** Art. 3(2) | Same targeting/monitoring test as the EU GDPR. | |
-| **PECR** reg. 6, as amended by the **Data (Use and Access) Act 2025** (s. 112, Sch. A1) | Storing or accessing information on a UK user's device. | From 5 February 2026, narrow exemptions from consent for first-party statistical analytics (with an opt-out), appearance/functionality, security and software updates. Advertising and cross-site tracking still need consent. A UK exemption does not cover EU visitors. |
+| **PECR** reg. 6, as amended by the **Data (Use and Access) Act 2025** (s. 112, Sch. A1) | Storing or accessing information on a UK user's device. | From 5 February 2026, narrow exemptions from consent (Sch. A1): strictly necessary (including device security and fraud prevention), statistics used only to improve the service or website (with information and a free opt-out), appearance/functionality (with information and a free opt-out), and emergency assistance. Advertising and cross-site tracking still need consent. A UK exemption does not cover EU visitors. |
 
 ## United States (audience: people in the US)
 

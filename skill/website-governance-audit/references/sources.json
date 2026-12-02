@@ -179,8 +179,9 @@
       "url": "https://www.legislation.gov.uk/uksi/2003/2426/regulation/6",
       "method": "hash",
       "selector_hint": "main content text",
-      "verified_signal": "sha256:ef49fbfe55f39bbe",
-      "last_verified": "2026-11-17"
+      "verified_signal": "sha256:61c0e1322379e537",
+      "last_verified": "2026-12-02",
+      "note": "Hash moved between the 2026-11-24 and 2026-12-01 runs. Re-read 2026-12-02: reg. 6 still shows only the 5.2.2026 substitution (DUAA 2025 s. 112(2), S.I. 2026/82) and no outstanding effects; Sch. A1 shows only its 5.2.2026 insertion. The hash covers the whole page, so the move is probably page furniture (the instrument shows a 30/09/2026 amendment to Sch. 1, not to reg. 6 or Sch. A1). The re-read found UK-PECR-01 and the jurisdictions row had listed a 'software updates' exemption and a separate 'security' one that Sch. A1 does not contain, and missed transmission and emergency assistance; both corrected."
     },
     {
       "id": "ftc-endorsement-guides",
